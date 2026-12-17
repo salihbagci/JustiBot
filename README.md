@@ -121,3 +121,24 @@ docker run --rm -p 127.0.0.1:8501:8501 justibot-demo
 ```
 
 Open http://localhost:8501. The Docker image contains only the lightweight demo, not the full LLM/API application. GitHub Actions is configured to run core unit tests on Python 3.11 and 3.12 on pushes and pull requests. See the Actions tab for actual run results.
+
+## Hybrid retrieval experiment
+
+The optional hybrid extension uses BAAI/bge-m3 dense embeddings (512-token truncation), in-memory Qdrant cosine search, BM25 and reciprocal rank fusion. LangChain Document and ChatPromptTemplate objects and a LangGraph retrieve → answer graph provide an orchestration interface. The demo uses retrieval-only mode; a compatible generator must be supplied explicitly to the graph for generation. The earlier TinyLlama application remains separate.
+
+```bash
+python -m pip install -r requirements-hybrid.txt
+python -m streamlit run hybrid_app.py
+python -m unittest test_fusion -v
+```
+
+First run downloads BGE-M3 and builds the in-memory index; CPU indexing can be expensive. Set JUSTIBOT_DEVICE to a compatible device if needed. The corpus is unchanged and its records are not verified legal citations.
+
+### Evaluation protocol
+Prepare independently judged JSONL with a question and relevant_ids (1-based corpus row IDs). Avoid copying indexed questions as test queries and document how judgments were obtained. Run:
+
+```bash
+python evaluate_hybrid.py --qrels path/to/judgments.jsonl --device cpu
+````
+
+Reports Recall@5, MRR@5 and nDCG@5 for BM25, dense and hybrid retrieval. No benchmark score is claimed until evaluated against actual judgments. Rank fusion tests do not validate embedding quality or model integration.
