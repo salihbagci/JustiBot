@@ -80,16 +80,26 @@ Example question: *Anayasa madde 2'ye göre Türkiye Cumhuriyeti'nin temel nitel
 
 ## Scope and limitations
 
-This repository implements fine-tuning and local generation, not retrieval-augmented generation (RAG). No quantitative evaluation, production deployment, legal source verification or benchmark results are currently provided. Training and inference scripts use different prompt formats; standardizing them is a planned improvement. Dataset provenance and redistribution rights should be verified before reuse. Generated answers may be inaccurate or outdated and are not legal advice.
+The original chatbot implements fine-tuning and local generation; the separate retrieval-assisted extension below adds lexical RAG over the QA dataset. No quantitative evaluation, production deployment, legal source verification or benchmark results are currently provided. Training and inference scripts use different prompt formats; standardizing them is a planned improvement. Dataset provenance and redistribution rights should be verified before reuse. Generated answers may be inaccurate or outdated and are not legal advice.
 
 ## Roadmap
 
 - [ ] Standardize training and inference prompt templates.
 - [ ] Pin compatible dependencies and verify reproducible training.
 - [ ] Add held-out evaluation and automated tests.
-- [ ] Add retrieval with verifiable legal citations.
+- [x] Add lexical retrieval over the QA dataset.
+- [ ] Add verified official legal sources and citations.
 - [ ] Add a demo screenshot and deployment documentation.
 
 ## Author
 
 Salih Bağcı — [GitHub](https://github.com/salihbagci)
+
+## Retrieval-assisted extension
+
+The optional `rag_app.py` adds Turkish-aware BM25 retrieval over the existing QA corpus, displays ranked dataset records and optionally passes retrieved context to the local fine-tuned model. This is lexical retrieval, not vector search; dataset record IDs are not verified legal citations.
+
+```bash
+python -m unittest test_retrieval -v
+python -m streamlit run rag_app.py
+```
