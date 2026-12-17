@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m unittest test_retrieval -v
-      - run: python -m compileall -q retrieval.py demo_app.py
+      - run: python -m unittest test_retrieval test_fusion -v
+      - run: python -m compileall -q retrieval.py demo_app.py hybrid.py graph.py evaluate_hybrid.py hybrid_app.py fusion.py
