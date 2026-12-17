@@ -103,3 +103,21 @@ The optional `rag_app.py` adds Turkish-aware BM25 retrieval over the existing QA
 python -m unittest test_retrieval -v
 python -m streamlit run rag_app.py
 ```
+
+## Lightweight local demo and Docker
+
+The retrieval-only demo indexes the existing QA corpus and shows ranked records without loading a language model. It is not a generative RAG demo.
+
+```bash
+python -m pip install -r requirements-demo.txt
+python -m streamlit run demo_app.py
+```
+
+Or use Docker:
+
+```bash
+docker build -t justibot-demo .
+docker run --rm -p 127.0.0.1:8501:8501 justibot-demo
+```
+
+Open http://localhost:8501. The Docker image contains only the lightweight demo, not the full LLM/API application. GitHub Actions is configured to run core unit tests on Python 3.11 and 3.12 on pushes and pull requests. See the Actions tab for actual run results.
